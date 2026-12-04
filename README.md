@@ -1,16 +1,16 @@
 # Library Management System
 
-A console based Library Management System written in Python with a MySQL database. It was built as a
-Software Engineering group assignment (system modelling, database design and Git/GitHub practice).
+A console-based Library Management System written in Python using Python's built-in SQLite database engine.
+It runs completely locally with zero database server installation and without MySQL Server or MySQL Workbench.
 
 ## Features
-- Staff login with role based menus (Librarian and Administrator)
-- Book catalogue: add, search and delete books, with authors and categories
-- Member management: register, search, suspend and renew members
-- Issue and return books with automatic due dates and stock update
+- Staff login with role-based menus (Librarian and Administrator)
+- Book catalogue: add, search, and delete books, with authors and categories
+- Member management: register, search, suspend, and renew members
+- Issue and return books with automatic due dates and stock updates
 - Late fine calculation and fine payment
 - Reservation of books that are not available
-- Reports: issued books, overdue books, most borrowed books and fines
+- Reports: issued books, overdue books, most borrowed books, and fines
 
 ## Modules
 | Module | File | Purpose |
@@ -26,19 +26,19 @@ Software Engineering group assignment (system modelling, database design and Git
 ## Folder structure
 ```
 src/        application code (main.py is the entry point)
-database/   library_db.sql (schema) and library_db.mwb (MySQL Workbench model)
+database/   library_db.sql (SQLite schema) and library_db.sqlite (created automatically on first run)
 docs/       diagrams and report
 tests/      unit tests
 ```
 
 ## Setup
-1. Install Python 3.9 or newer and MySQL Server 8.0.
-2. Create the database: open `database/library_db.sql` in MySQL Workbench and run it.
-3. Install the connector: `pip install -r requirements.txt`
-4. Set your MySQL password: `set LMS_DB_PASSWORD=yourpassword` (Windows) or
-   `export LMS_DB_PASSWORD=yourpassword` (Linux/Mac). Other settings are in `src/config.py`.
-5. Create the first administrator: `python src/main.py --create-admin`
-6. Start the program: `python src/main.py`
+1. Install Python 3.9 or newer (no external database server or MySQL Workbench required).
+2. Optional: initialize `database/library_db.sqlite` explicitly from SQL:
+   `sqlite3 database/library_db.sqlite < database/library_db.sql`
+   (The application also initializes the schema automatically on first run.)
+3. Optional custom database path: set `LMS_DB_PATH` if you want to store the SQLite file elsewhere.
+4. Create the first administrator: `python src/main.py --create-admin`
+5. Start the program: `python src/main.py`
 
 ## Business rules
 Loan period 14 days. Borrowing limit 3 books (student), 5 (faculty), 2 (public). Fine Rs. 2 per late day.

@@ -1,13 +1,13 @@
 """Configuration and business rules for the Library Management System."""
 import os
 
-# Database connection settings. Change them here or set environment variables.
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+DEFAULT_DB_PATH = os.path.join(BASE_DIR, "database", "library_db.sqlite")
+SCHEMA_PATH = os.path.join(BASE_DIR, "database", "library_db.sql")
+
 DB_CONFIG = {
-    "host": os.getenv("LMS_DB_HOST", "localhost"),
-    "port": int(os.getenv("LMS_DB_PORT", "3306")),
-    "user": os.getenv("LMS_DB_USER", "root"),
-    "password": os.getenv("LMS_DB_PASSWORD", ""),
-    "database": os.getenv("LMS_DB_NAME", "library_db"),
+    "db_path": os.getenv("LMS_DB_PATH", DEFAULT_DB_PATH),
+    "schema_path": os.getenv("LMS_SCHEMA_PATH", SCHEMA_PATH),
 }
 
 # Business rules agreed in Section 2.5 of the report.

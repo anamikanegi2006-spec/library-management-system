@@ -46,7 +46,7 @@ def add_book(data):
 
 def list_books(data):
     if not data["books"]:
-        print("No books found.")
+        print("Library is currently empty. Please add a book.")
         return
     print("\nID | Title | Author | Available / Total")
     for book in data["books"]:
